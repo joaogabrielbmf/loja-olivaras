@@ -84,20 +84,27 @@ Abra http://localhost:8080
 
 ## Item 2.3 – Deploy na nuvem
 
-**Back-ends no Railway (2 serviços) e front-end na Vercel.**
+**Front-end na Vercel e os dois microserviços no Render.**
 
-1. Coloque o projeto no GitHub.
-2. **Railway** → New Project → Deploy from GitHub → escolha o repositório.
-   - Serviço **varinha**: em *Settings → Root Directory* coloque `varinha-service`. Depois *Networking → Generate Domain*.
-   - Serviço **pedido**: Root Directory `pedido-service`. Em *Variables* adicione  
-     `VARINHA_SERVICE_URL` = endereço do varinha-service (ex.: `https://varinha-xxxx.up.railway.app`, sem `/` no final). Gere o domínio também.
-3. Edite `frontend/config.js` com os endereços do Railway:
-   ```js
-   const VARINHA_API = "https://varinha-xxxx.up.railway.app/api/varinhas";
-   const PEDIDO_API = "https://pedido-xxxx.up.railway.app/api/pedidos";
-   ```
-   Faça commit e push.
-4. **Vercel** → Add New Project → mesmo repositório → *Root Directory* = `frontend` → Deploy.
+### Render – varinha-service
+1. Crie um *New Web Service* conectado ao repositório.
+2. Defina *Root Directory* como `varinha-service` e *Language/Runtime* como Docker.
+3. Faça o deploy. O serviço usa a variável `PORT` fornecida pelo Render.
+4. Copie a URL pública do serviço; ela deve responder em `/api/varinhas`.
+
+### Render – pedido-service
+1. Crie outro *New Web Service* para o mesmo repositório.
+2. Defina *Root Directory* como `pedido-service` e *Language/Runtime* como Docker.
+3. Em *Environment*, defina `VARINHA_SERVICE_URL` com a URL pública do `varinha-service` (sem `/` no final).
+4. Faça o deploy. O serviço usa a variável `PORT` fornecida pelo Render e responde em `/api/pedidos`.
+
+### Vercel – front-end
+1. Importe o repositório como um novo projeto Vercel.
+2. Defina *Root Directory* como `frontend`; não é necessário comando de build para estes arquivos estáticos.
+3. Confirme que `frontend/config.js` aponta para as URLs públicas com os caminhos `/api/varinhas` e `/api/pedidos`.
+4. Faça o deploy. Se as URLs dos serviços mudarem, atualize `config.js` e publique novamente.
+
+As URLs atualmente configuradas são `https://varinha-service.onrender.com/api/varinhas` e `https://pedido-service-rqvo.onrender.com/api/pedidos`.
 
 ## Roteiro para apresentar (5 min)
 1. Mostrar o desenho da visão geral.

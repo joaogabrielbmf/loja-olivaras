@@ -1,4 +1,4 @@
 // Enderecos dos back-ends.
-// Local: localhost. Na nuvem: troque pelos enderecos publicos (ex.: Railway).
-const VARINHA_API = "https://varinha-service.onrender.com";
-const PEDIDO_API = "https://pedido-service-rqvo.onrender.com";
+// Os servicos respondem nos caminhos /api correspondentes.
+const VARINHA_API = "https://varinha-service.onrender.com/api/varinhas";
+const PEDIDO_API = "https://pedido-service-rqvo.onrender.com/api/pedidos";
