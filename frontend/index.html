@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Olivaras - Loja de Varinhas</title>
+  <style>
+    body { font-family: Georgia, serif; background: #1c1410; color: #f1e4c8; max-width: 850px; margin: 20px auto; padding: 0 10px; }
+    h1 { text-align: center; color: #d4a94f; letter-spacing: 2px; margin-bottom: 0; }
+    .sub { text-align: center; color: #b9a77f; margin-top: 4px; }
+    h2 { color: #d4a94f; border-bottom: 1px solid #d4a94f; padding-bottom: 4px; margin-top: 30px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 10px; background: #2a1e16; }
+    th, td { border: 1px solid #4a3828; padding: 6px; text-align: left; }
+    th { background: #3a2a1d; color: #d4a94f; }
+    input, select, button { padding: 6px; margin: 2px; font-family: inherit; }
+    input, select { background: #f1e4c8; border: 1px solid #8a6d3b; }
+    button { background: #8a6d3b; color: #fff; border: none; cursor: pointer; border-radius: 4px; }
+    button:hover { background: #a8843f; }
+    #mensagem { font-weight: bold; margin: 10px 0; text-align: center; }
+  </style>
+</head>
+<body>
+  <h1>✦ OLIVARAS ✦</h1>
+  <p class="sub">Loja de Varinhas Mágicas</p>
+  <div id="mensagem"></div>
+
+  <h2>Varinhas disponíveis</h2>
+  <table>
+    <thead><tr><th>ID</th><th>Nome</th><th>Madeira</th><th>Núcleo</th><th>Preço (galeões)</th><th>Estoque</th><th>Ação</th></tr></thead>
+    <tbody id="tabelaVarinhas"></tbody>
+  </table>
+  <input id="nome" placeholder="Nome">
+  <input id="madeira" placeholder="Madeira">
+  <input id="nucleo" placeholder="Núcleo">
+  <input id="preco" type="number" step="0.5" placeholder="Preço">
+  <input id="estoque" type="number" placeholder="Estoque">
+  <button onclick="cadastrarVarinha()">Cadastrar varinha</button>
+
+  <h2>Escolher varinha</h2>
+  <input id="nomeBruxo" placeholder="Nome do bruxo">
+  <select id="varinhaPedido"></select>
+  <input id="quantidade" type="number" value="1" min="1" style="width: 60px;">
+  <button onclick="fazerPedido()">Comprar</button>
+
+  <h2>Pedidos realizados</h2>
+  <table>
+    <thead><tr><th>ID</th><th>Bruxo</th><th>Varinha</th><th>Qtd</th><th>Total (galeões)</th></tr></thead>
+    <tbody id="tabelaPedidos"></tbody>
+  </table>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
